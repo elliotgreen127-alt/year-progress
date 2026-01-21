@@ -1,9 +1,11 @@
 name: Daily Progress Image
 
+name: Daily Progress Image
+
 on:
   schedule:
-    - cron: "0 6 * * *"   # Runs every day at 6:00 UTC
-  workflow_dispatch:       # Allows manual run
+    - cron: "0 6 * * *"
+  workflow_dispatch:
 
 jobs:
   build:
@@ -22,10 +24,3 @@ jobs:
       - name: Generate image
         run: python generate_image.py
 
-      - name: Commit image
-        run: |
-          git config --global user.name "github-actions"
-          git config --global user.email "github-actions@github.com"
-          git add progress.png
-          git commit -m "Update progress image" || exit 0
-          git push

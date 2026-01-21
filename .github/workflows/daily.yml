@@ -1,11 +1,9 @@
 name: Daily Progress Image
 
-name: Daily Progress Image
-
 on:
   schedule:
-    - cron: "0 6 * * *"
-  workflow_dispatch:
+    - cron: "0 6 * * *"   # Runs every day at 6:00 UTC
+  workflow_dispatch:       # Allows manual run
 
 jobs:
   build:
@@ -23,4 +21,5 @@ jobs:
 
       - name: Generate image
         run: python generate_image.py
+
 

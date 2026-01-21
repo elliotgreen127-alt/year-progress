@@ -3,7 +3,7 @@ name: Daily Progress Image
 on:
   schedule:
     - cron: "0 6 * * *"   # Runs every day at 6:00 UTC
-  workflow_dispatch:       # Allows manual run
+  workflow_dispatch:
 
 jobs:
   build:
@@ -22,4 +22,13 @@ jobs:
       - name: Generate image
         run: python generate_image.py
 
-
+      - name: Push updated image
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@github.com"
+          git remote set-url origin https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git
+          git add progress.png
+          git commit -m "Update progress image" || echo "No changes to commit"
+          git push
